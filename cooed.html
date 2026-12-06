@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAIFIX — Step With Confidence</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #141414;
+      --bg-card-hover: #1c1c1c;
+      --gold: #d4af37;
+      --gold-light: #f3d266;
+      --text-main: #f5f5f5;
+      --text-muted: #b0b0b0;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* Luxury Black & Gold Hero Section */
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 6%;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 55%),
+        linear-gradient(180deg, #0b0b0b 0%, #141109 100%);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .hero-slogan {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0a0a0a;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.42);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Category & Collection Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 28px;
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Customer Review Slider */
+    .review-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .review-stars {
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      letter-spacing: 3px;
+    }
+
+    .review-quote {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .review-author {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .slider-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    .slider-btn:hover {
+      background: var(--gold);
+      color: #0a0a0a;
+      font-weight: 600;
+    }
+
+    /* Payment Methods */
+    .payment-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .payment-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Brand Promise Banner */
+    .promise-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(20, 20, 20, 0.95));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 42px 24px;
+      text-align: center;
+    }
+
+    .promise-banner h2 {
+      color: var(--gold-light);
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .promise-banner p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .contact-item h3 {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--gold-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 6%;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+      .hero {
+        padding: 64px 5%;
+        min-height: auto;
+      }
+      section {
+        padding: 52px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand-logo">SAIFIX</a>
+    <nav>
+      <a href="#footwear">ফুটওয়্যার</a>
+      <a href="#apparel">অ্যাপারেল</a>
+      <a href="#reviews">রিভিউ</a>
+      <a href="#payment">পেমেন্ট</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <span class="hero-badge">Luxury Black &amp; Gold Edition</span>
+      <h1>SAIFIX</h1>
+      <div class="hero-slogan">Step With Confidence</div>
+      <p>
+        স্টাইল, টেকসই মান এবং সাশ্রয়ী মূল্যের এক অনন্য সমন্বয়। প্রতিটি পদক্ষেপে আভিজাত্য ও স্বাচ্ছন্দ্যের নিশ্চয়তা।
+      </p>
+      <a href="#footwear" class="btn-gold">এখনই শপ করুন</a>
+    </div>
+  </section>
+
+  <!-- Categories & Collections -->
+  <section id="footwear">
+    <div class="section-header">
+      <h2>আমাদের বিশেষ আয়োজন</h2>
+      <p>আপনার প্রতিদিনের লুক ও আভিজাত্যকে আরও সমৃদ্ধ করতে বাছাইকৃত কালেকশন</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="footwear-card">
+        <span class="card-tag">Category</span>
+        <h3>এক্সক্লুসিভ ফুটওয়্যার ক্যাটাগরি</h3>
+        <p>
+          আধুনিক ডিজাইন, আরামদায়ক সোল এবং দীর্ঘস্থায়ী ম্যাটেরিয়ালে তৈরি প্রিমিয়াম ফুটওয়্যার কালেকশন—ক্যাজুয়াল থেকে ফরমাল সব আয়োজনের জন্য।
+        </p>
+        <a href="#contact" class="card-link">অর্ডার করতে যোগাযোগ করুন →</a>
+      </div>
+
+      <div class="card" id="apparel">
+        <span class="card-tag">Collection</span>
+        <h3>ট্রেন্ডি অ্যাপারেল কালেকশন</h3>
+        <p>
+          ট্রেন্ডি কাট, আরামদায়ক ফ্যাব্রিক এবং নিখুঁত ফিনিশিংয়ের পোশাক—যা আপনাকে দেবে আত্মবিশ্বাসী ও রুচিশীল উপস্থিতি।
+        </p>
+        <a href="#contact" class="card-link">কালেকশন সম্পর্কে জানুন →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Review Slider -->
+  <section id="reviews">
+    <div class="section-header">
+      <h2>কাস্টমার রিভিউ</h2>
+      <p>আমাদের সম্মানিত গ্রাহকদের অভিজ্ঞতা ও মতামত</p>
+    </div>
+
+    <div class="review-box">
+      <div class="review-stars" id="reviewStars">★★★★★</div>
+      <p class="review-quote" id="reviewQuote">
+        “SAIFIX-এর প্রোডাক্ট হাতে পাওয়ার পর কোয়ালিটি দেখে সত্যিই মুগ্ধ হয়েছি। দেখতে যেমন প্রিমিয়াম, পরতেও দারুণ আরামদায়ক।”
+      </p>
+      <div class="review-author" id="reviewAuthor">— তানভীর আহমেদ, ঢাকা</div>
+      <div class="slider-controls">
+        <button type="button" class="slider-btn" onclick="prevReview()">← পূর্বের রিভিউ</button>
+        <button type="button" class="slider-btn" onclick="nextReview()">পরের রিভিউ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Methods -->
+  <section id="payment">
+    <div class="section-header">
+      <h2>নিরাপদ পেমেন্ট সুবিধা</h2>
+      <p>আপনার সুবিধামতো যেকোনো মাধ্যমে পেমেন্ট সম্পন্ন করুন</p>
+    </div>
+
+    <div class="payment-grid">
+      <div class="payment-badge">বিকাশ (bKash)</div>
+      <div class="payment-badge">নগদ (Nagad)</div>
+      <div class="payment-badge">VISA</div>
+      <div class="payment-badge">Mastercard</div>
+      <div class="payment-badge">Cash on Delivery</div>
+    </div>
+  </section>
+
+  <!-- Brand Promise -->
+  <section>
+    <div class="promise-banner">
+      <h2>BE SATISFIED IN SHA ALLAH</h2>
+      <p>মান ও সেবার প্রতি আমাদের আন্তরিক অঙ্গীকার—আপনার সন্তুষ্টিই আমাদের প্রধান লক্ষ্য।</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>যোগাযোগ করুন</h2>
+      <p>যেকোনো প্রশ্ন, অর্ডার বা সহায়তার জন্য সরাসরি আমাদের সাথে যোগাযোগ করুন</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-item">
+        <h3>ইমেইল</h3>
+        <a href="mailto:saifixbd@gmail.com">saifixbd@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <h3>ফোন নম্বর</h3>
+        <a href="tel:01743584939">01743584939</a>
+      </div>
+      <div class="contact-item">
+        <h3>ব্র্যান্ড</h3>
+        <p>SAIFIX — Step With Confidence</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© ২০২৬ SAIFIX. সর্বস্বত্ব সংরক্ষিত।</p>
+  </footer>
+
+  <script>
+    const reviews = [
+      {
+        stars: "★★★★★",
+        quote: "“SAIFIX-এর প্রোডাক্ট হাতে পাওয়ার পর কোয়ালিটি দেখে সত্যিই মুগ্ধ হয়েছি। দেখতে যেমন প্রিমিয়াম, পরতেও দারুণ আরামদায়ক।”",
+        author: "— তানভীর আহমেদ, ঢাকা"
+      },
+      {
+        stars: "★★★★★",
+        quote: "“সময়মতো ডেলিভারি পেয়েছি এবং ফিনিশিং খুব ভালো। Cash on Delivery সুবিধা থাকায় নিশ্চিন্তে অর্ডার করতে পেরেছি।”",
+        author: "— নাজমুল হাসান, টঙ্গী"
+      },
+      {
+        stars: "★★★★★",
+        quote: "“বাজেটের মধ্যে এত সুন্দর ও টেকসই প্রোডাক্ট সহজে পাওয়া যায় না। সামনে আরও কালেকশন নেওয়ার ইচ্ছা আছে।”",
+        author: "— মেহেদী হাসান, গাজীপুর"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function renderReview() {
+      document.getElementById("reviewStars").textContent = reviews[currentIndex].stars;
+      document.getElementById("reviewQuote").textContent = reviews[currentIndex].quote;
+      document.getElementById("reviewAuthor").textContent = reviews[currentIndex].author;
+    }
+
+    function nextReview() {
+      currentIndex = (currentIndex + 1) % reviews.length;
+      renderReview();
+    }
+
+    function prevReview() {
+      currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+      renderReview();
+    }
+  </script>
+
+</body>
+</html>
